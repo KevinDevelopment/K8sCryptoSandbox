@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-hash
+spec:
+  selector:
+    matchLabels:
+      app: node-hash
+  template:
+    metadata:
+      labels:
+        app: node-hash
+    spec:
+      containers:
+        - name: node-hash
+          image: node-hash
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: PORT
+              value: "4567"
+          resources:
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          ports:
+            - containerPort: 4567
+              name: http
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-hash
+spec:
+  type: NodePort
+  selector:
+    app: node-hash
+  ports:
+    - port: 80
+      targetPort: http
+
